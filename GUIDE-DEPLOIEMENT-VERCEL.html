@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Guide de déploiement — ICG EduManager sur Vercel</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#0d1117;color:#e6edf3;line-height:1.7;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-.03em}
+.subtitle{font-size:15px;color:#8b949e;margin-bottom:40px}
+h2{font-size:18px;font-weight:800;color:#e6edf3;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h2 .num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1a3ab5,#3b5fe2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0}
+h3{font-size:15px;font-weight:800;color:#e6edf3;margin:20px 0 8px}
+p{font-size:14px;color:#8b949e;margin-bottom:12px}
+.step-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:22px 24px;margin-bottom:20px}
+.step-card.important{border-color:#3b5fe2;background:#0d1b40}
+.step-card.success{border-color:#2e7d32;background:#0d200d}
+.step-card.warning{border-color:#b45309;background:#1f1500}
+code{font-family:'JetBrains Mono',monospace;font-size:13px;background:#1c2128;color:#79c0ff;padding:2px 7px;border-radius:5px;border:1px solid #30363d}
+.code-block{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:16px 18px;margin:12px 0;overflow-x:auto;position:relative}
+.code-block pre{font-family:'JetBrains Mono',monospace;font-size:13px;color:#c9d1d9;line-height:1.6;white-space:pre}
+.code-block .lang{position:absolute;top:10px;right:12px;font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.06em;font-family:'Nunito',sans-serif;font-weight:700}
+.copy-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:#21262d;border:1px solid #30363d;border-radius:6px;font-size:12px;font-weight:700;color:#8b949e;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:8px;transition:all .15s}
+.copy-btn:hover{background:#30363d;color:#e6edf3}
+.file-tree{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;color:#c9d1d9}
+.ft-folder{color:#79c0ff}
+.ft-file{color:#a5d6ff}.ft-file.main{color:#7ee787}
+.ft-note{color:#8b949e;font-style:italic}
+.badge{display:inline-flex;padding:3px 10px;border-radius:100px;font-size:12px;font-weight:700;margin-right:6px}
+.b-blue{background:#0d1b40;color:#79c0ff;border:1px solid #1a3ab5}
+.b-green{background:#0d200d;color:#7ee787;border:1px solid #2e7d32}
+.b-orange{background:#1f1500;color:#ffa657;border:1px solid #b45309}
+.b-red{background:#1f0d0d;color:#ff7b72;border:1px solid #b91c1c}
+.creds-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.creds-table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:800;color:#8b949e;text-transform:uppercase;letter-spacing:.05em;background:#161b22;border-bottom:1px solid #30363d}
+.creds-table td{padding:9px 12px;border-bottom:1px solid #21262d;color:#e6edf3}
+.creds-table td:last-child{font-family:'JetBrains Mono',monospace;color:#79c0ff}
+.url-box{background:#0d1b40;border:1px solid #3b5fe2;border-radius:10px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#79c0ff;text-align:center;margin:14px 0;letter-spacing:.02em}
+.tip{display:flex;gap:10px;padding:12px 14px;border-radius:9px;font-size:13.5px;margin-bottom:12px}
+.tip svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+.tip-info{background:#0d1b40;color:#79c0ff;border:1px solid #1a3ab5}
+.tip-success{background:#0d200d;color:#7ee787;border:1px solid #2e7d32}
+.tip-warn{background:#1f1500;color:#ffa657;border:1px solid #b45309}
+a{color:#79c0ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.divider{height:1px;background:#21262d;margin:32px 0}
+.checklist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.check{display:flex;align-items:center;gap:9px;font-size:14px;color:#e6edf3}
+.check::before{content:'☐';font-size:16px;color:#3b5fe2;flex-shrink:0}
+.check.done::before{content:'✅'}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🚀 Guide de déploiement — ICG EduManager sur Vercel</h1>
+  <p class="subtitle">Rendre votre plateforme publique en 10 minutes · Aucune connaissance technique requise</p>
+
+  <!-- ÉTAPE 0 — FICHIERS -->
+  <h2><span class="num">0</span> Structure des fichiers du projet</h2>
+  <div class="step-card">
+    <p>Votre projet ICG EduManager est composé de ces fichiers. Placez-les tous dans un même dossier sur votre ordinateur :</p>
+    <div class="file-tree">
+      <div><span class="ft-folder">📁 icg-edumanager/</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file main">index.htm</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-note">← page d'accueil publique</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file main">login.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-note">← page de connexion</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file main">ICG-EduManager.html</span> &nbsp;<span class="ft-note">← plateforme admin</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file main">eleve-dashboard.html</span> &nbsp;<span class="ft-note">← espace élève</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file main">enseignant-dashboard.html</span> <span class="ft-note">← espace enseignant</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-file">vercel.json</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-note">← configuration Vercel</span></div>
+      <div>&nbsp;&nbsp;└── <span class="ft-file">README.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ft-note">← documentation</span></div>
+    </div>
+    <div class="tip tip-info" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Tous ces fichiers vous ont été fournis. Téléchargez-les tous et placez-les dans un dossier nommé <code>icg-edumanager</code>.
+    </div>
+  </div>
+
+  <!-- ÉTAPE 1 — GITHUB -->
+  <h2><span class="num">1</span> Créer un compte GitHub et déposer les fichiers</h2>
+  <div class="step-card">
+    <h3>1.1 — Créer un compte GitHub (gratuit)</h3>
+    <p>GitHub est l'endroit où votre code sera hébergé avant d'être déployé sur Vercel.</p>
+    <div class="checklist">
+      <div class="check">Allez sur <a href="https://github.com" target="_blank">github.com</a></div>
+      <div class="check">Cliquez sur <strong>Sign up</strong> (S'inscrire)</div>
+      <div class="check">Choisissez un nom d'utilisateur (ex: <code>icg-gabon</code>), entrez votre email et un mot de passe</div>
+      <div class="check">Vérifiez votre email et activez votre compte</div>
+    </div>
+  </div>
+  <div class="step-card">
+    <h3>1.2 — Créer un nouveau dépôt (repository)</h3>
+    <div class="checklist">
+      <div class="check">Connectez-vous à GitHub, cliquez sur le bouton vert <strong>New</strong> ou <strong>+</strong></div>
+      <div class="check">Repository name : <code>icg-edumanager</code></div>
+      <div class="check">Choisissez <strong>Public</strong></div>
+      <div class="check">Cliquez <strong>Create repository</strong></div>
+    </div>
+  </div>
+  <div class="step-card">
+    <h3>1.3 — Uploader les fichiers</h3>
+    <div class="checklist">
+      <div class="check">Sur la page du dépôt créé, cliquez <strong>"uploading an existing file"</strong></div>
+      <div class="check">Glissez-déposez TOUS vos fichiers HTML + vercel.json + README.md dans la zone</div>
+      <div class="check">En bas, écrivez : <code>Premier dépôt ICG EduManager</code></div>
+      <div class="check">Cliquez le bouton vert <strong>Commit changes</strong></div>
+    </div>
+    <div class="tip tip-success" style="margin-top:12px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Vos fichiers sont maintenant sur GitHub ! ✅
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 — VERCEL -->
+  <h2><span class="num">2</span> Déployer sur Vercel</h2>
+  <div class="step-card important">
+    <h3>2.1 — Créer un compte Vercel (gratuit)</h3>
+    <div class="checklist">
+      <div class="check">Allez sur <a href="https://vercel.com" target="_blank">vercel.com</a></div>
+      <div class="check">Cliquez <strong>Sign Up</strong></div>
+      <div class="check">Choisissez <strong>"Continue with GitHub"</strong> → connectez votre compte GitHub</div>
+      <div class="check">Autorisez Vercel à accéder à votre GitHub</div>
+    </div>
+  </div>
+  <div class="step-card important">
+    <h3>2.2 — Importer votre projet</h3>
+    <div class="checklist">
+      <div class="check">Sur le tableau de bord Vercel, cliquez <strong>"Add New… → Project"</strong></div>
+      <div class="check">Cliquez <strong>"Import"</strong> à côté de <code>icg-edumanager</code></div>
+      <div class="check">Dans la configuration, laissez tout par défaut</div>
+      <div class="check">Cliquez le grand bouton <strong>"Deploy"</strong> 🚀</div>
+    </div>
+    <div class="tip tip-info" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Le déploiement prend environ <strong>30 secondes</strong>. Vercel lit automatiquement le fichier <code>vercel.json</code>.
+    </div>
+  </div>
+  <div class="step-card success">
+    <h3>2.3 — Votre site est en ligne ! 🎉</h3>
+    <p>Vercel vous donne une URL publique automatique de ce format :</p>
+    <div class="url-box">https://icg-edumanager.vercel.app</div>
+    <p>Vous pouvez partager cette URL avec tous vos élèves, enseignants et parents.</p>
+    <div class="tip tip-success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      L'hébergement Vercel est <strong>gratuit</strong> pour les sites statiques et reste rapide dans le monde entier.
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 — DOMAINE PERSONNALISÉ -->
+  <h2><span class="num">3</span> Configurer un nom de domaine personnalisé (optionnel)</h2>
+  <div class="step-card">
+    <p>Pour avoir une adresse du type <code>edumanager.icg-gabon.com</code> au lieu de <code>icg-edumanager.vercel.app</code> :</p>
+    <div class="checklist">
+      <div class="check">Dans votre tableau de bord Vercel, cliquez sur votre projet <code>icg-edumanager</code></div>
+      <div class="check">Allez dans <strong>Settings → Domains</strong></div>
+      <div class="check">Entrez votre nom de domaine (ex: <code>icg-edumanager.ga</code>)</div>
+      <div class="check">Vercel vous donnera 2 enregistrements DNS à configurer chez votre registrar de domaine</div>
+    </div>
+    <div class="tip tip-warn" style="margin-top:12px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      Un nom de domaine <code>.ga</code> ou <code>.com</code> coûte environ 10–15 € / an. Vous pouvez l'acheter sur <a href="https://namecheap.com">namecheap.com</a> ou <a href="https://ovh.com">ovh.com</a>.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ÉTAPE 4 — CONNEXIONS -->
+  <h2><span class="num">4</span> Système de connexion — Comment ça fonctionne</h2>
+  <div class="step-card">
+    <h3>Architecture des rôles</h3>
+    <p>Le site a 3 types d'utilisateurs, chacun avec son espace dédié :</p>
+    <table class="creds-table">
+      <thead><tr><th>Rôle</th><th>Identifiant</th><th>Mot de passe</th><th>Accès</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-blue">🎓 Élève</span></td><td>Son nom complet</td><td><strong>Son matricule</strong> (ex: 2024-001)</td><td>Notes, cours PDF, replays, évaluations</td></tr>
+        <tr><td><span class="badge b-green">📚 Enseignant</span></td><td>Son nom complet</td><td><strong>Créé par lui-même</strong> (min 8 car.)</td><td>Saisie notes, dépôt PDF, appel</td></tr>
+        <tr><td><span class="badge b-orange">🏫 Direction</span></td><td>Email institutionnel</td><td><strong>Défini par l'admin</strong></td><td>Plateforme complète</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="step-card">
+    <h3>Comptes de démonstration actuels</h3>
+    <table class="creds-table">
+      <thead><tr><th>Rôle</th><th>Nom / Email</th><th>Mot de passe</th></tr></thead>
+      <tbody>
+        <tr><td>Élève</td><td>AKUE Christelle</td><td>2024-001</td></tr>
+        <tr><td>Élève</td><td>KOUMI Jean-Pierre</td><td>2024-002</td></tr>
+        <tr><td>Élève</td><td>MBOUMBA Sarah</td><td>2023-048</td></tr>
+        <tr><td>Enseignant</td><td>MOUSSAVOU Thierry</td><td>maths2024</td></tr>
+        <tr><td>Enseignant</td><td>NZIGOU Brice</td><td>phys2024</td></tr>
+        <tr><td>Direction</td><td>direction@icg.ga</td><td>admin2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ÉTAPE 5 — AJOUTER UTILISATEURS -->
+  <h2><span class="num">5</span> Ajouter de nouveaux élèves et enseignants</h2>
+  <div class="step-card">
+    <h3>Comment ajouter un élève dans le fichier login.html</h3>
+    <p>Ouvrez <code>login.html</code> avec un éditeur de texte (Notepad++, VS Code). Trouvez la section <code>USERS.eleve</code> et ajoutez une ligne :</p>
+    <div class="code-block">
+      <span class="lang">JavaScript</span>
+      <pre>// Tableau des élèves dans login.html — section USERS
+eleve: [
+  {nom:'AKUE CHRISTELLE', mat:'2024-001', classe:'3ème A', redirect:'eleve-dashboard.html'},
+  {nom:'KOUMI JEAN-PIERRE', mat:'2024-002', classe:'3ème B', redirect:'eleve-dashboard.html'},
+  
+  // ← Ajouter ici un nouvel élève :
+  {nom:'MOUSSAVOU JUNIOR', mat:'2024-043', classe:'6ème A', redirect:'eleve-dashboard.html'},
+],</pre>
+    </div>
+    <div class="tip tip-warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      <div>Le <strong>nom doit être en MAJUSCULES</strong> dans le tableau. Le matricule est le mot de passe de l'élève. Format recommandé : <code>AAAA-NNN</code> (ex: 2024-043).</div>
+    </div>
+  </div>
+  <div class="step-card">
+    <h3>Comment ajouter un enseignant</h3>
+    <div class="code-block">
+      <span class="lang">JavaScript</span>
+      <pre>enseignant: [
+  {nom:'MOUSSAVOU THIERRY', pwd:'maths2024', matiere:'Mathématiques', redirect:'enseignant-dashboard.html'},
+  
+  // ← Ajouter ici un nouvel enseignant :
+  {nom:'ESSONO PIERRE', pwd:'francais2024', matiere:'Français', redirect:'enseignant-dashboard.html'},
+],</pre>
+    </div>
+  </div>
+  <div class="step-card">
+    <h3>Après modification → Redéployer en 1 clic</h3>
+    <div class="checklist">
+      <div class="check">Modifiez le fichier <code>login.html</code> sur votre ordinateur</div>
+      <div class="check">Allez sur GitHub → votre dépôt <code>icg-edumanager</code></div>
+      <div class="check">Cliquez sur <code>login.html</code> → bouton crayon ✏️ <strong>Edit</strong></div>
+      <div class="check">Modifiez directement en ligne → <strong>Commit changes</strong></div>
+      <div class="check">Vercel redéploie <strong>automatiquement</strong> en 30 secondes !</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ÉTAPE 6 — SÉCURITÉ -->
+  <h2><span class="num">6</span> Sécuriser pour la production (recommandé)</h2>
+  <div class="step-card warning">
+    <div class="tip tip-warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      <strong>Important :</strong> Le système d'authentification actuel est une démonstration côté client. Pour une vraie production sécurisée avec des centaines d'élèves, une base de données est nécessaire.
+    </div>
+    <h3 style="margin-top:14px">Option recommandée : Ajouter Supabase (base de données gratuite)</h3>
+    <div class="checklist" style="margin-top:8px">
+      <div class="check">Créez un compte sur <a href="https://supabase.com">supabase.com</a> (gratuit)</div>
+      <div class="check">Créez un projet, une table <code>users</code> avec les colonnes : <code>nom</code>, <code>matricule</code>, <code>role</code>, <code>classe</code></div>
+      <div class="check">Importez votre liste d'élèves via CSV dans Supabase</div>
+      <div class="check">Connectez le login de votre site à Supabase via l'API</div>
+    </div>
+    <p style="margin-top:12px">Coût total : <strong style="color:#7ee787">0 FCFA</strong> — Supabase et Vercel sont tous les deux gratuits pour ce niveau d'utilisation.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- RÉCAP -->
+  <h2><span class="num">7</span> Récapitulatif — URLs de votre site</h2>
+  <div class="step-card success">
+    <table class="creds-table">
+      <thead><tr><th>Page</th><th>URL</th><th>Accès</th></tr></thead>
+      <tbody>
+        <tr><td>🏠 Accueil</td><td><code>https://icg-edumanager.vercel.app/</code></td><td>Public</td></tr>
+        <tr><td>🔑 Connexion</td><td><code>https://icg-edumanager.vercel.app/login</code></td><td>Public</td></tr>
+        <tr><td>🎓 Espace élève</td><td><code>…/eleve-dashboard.html</code></td><td>Après connexion élève</td></tr>
+        <tr><td>📚 Espace enseignant</td><td><code>…/enseignant-dashboard.html</code></td><td>Après connexion ens.</td></tr>
+        <tr><td>🏫 Administration</td><td><code>…/ICG-EduManager.html</code></td><td>Direction uniquement</td></tr>
+      </tbody>
+    </table>
+    <div class="tip tip-success" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div>🎉 Félicitations ! Votre plateforme ICG EduManager est désormais accessible partout dans le monde, depuis n'importe quel téléphone, tablette ou ordinateur.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
